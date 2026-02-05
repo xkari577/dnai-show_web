@@ -254,3 +254,154 @@ h3 {
   pointer-events: none;
   z-index: 9999;
 }
+
+/* Price Display Styles */
+.price-display-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.price-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(0, 242, 255, 0.05);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.price-display:hover {
+  background: rgba(0, 242, 255, 0.12);
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.price-display:hover .price-external-icon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.price-token-svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 6px #FF37C7);
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.price-value-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-value {
+  font-family: var(--font-accent);
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--primary-glow);
+  text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.price-change {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.price-change.positive {
+  color: var(--accent-green);
+  background: rgba(0, 255, 136, 0.15);
+}
+
+.price-change.negative {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.15);
+}
+
+.price-external-icon {
+  color: var(--primary-glow);
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+}
+
+/* Flash animation for price updates */
+@keyframes flash-update {
+  0% {
+    opacity: 1;
+    text-shadow: 0 0 5px var(--primary-glow);
+  }
+
+  50% {
+    opacity: 0.6;
+    text-shadow: 0 0 15px var(--primary-glow), 0 0 25px var(--accent-glow);
+  }
+
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 5px var(--primary-glow);
+  }
+}
+
+.price-value.rolling {
+  animation: flash-update 0.4s ease-out;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(0, 242, 255, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+  }
+}
+
+.price-display.updating .price-value {
+  opacity: 0.5;
+}
+
+/* Mobile responsive for price display */
+@media (max-width: 768px) {
+  .price-display {
+    padding: 6px 10px;
+  }
+
+  .price-token-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .price-value {
+    font-size: 14px;
+  }
+
+  .price-refresh {
+    display: none;
+  }
+
+  .price-label {
+    font-size: 9px;
+  }
+}
